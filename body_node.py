@@ -85,7 +85,7 @@ def roll(seed, data):
 
     bust, waist, hips, legs = part("Bust", D.BUST, "bust"), part("Waist", D.WAIST, "waist"), part("Hips & butt", D.HIPS, "hips"), part("Legs", D.LEGS, "legs")
     height = part("Height", D.HEIGHT, "height")
-    toned = (not shape()) or tier() <= 3                       # dial on "any", or the outfit is still mostly covered: a voluptuous hourglass build, no breast / cleavage detail
+    toned = (not shape()) or (tier() or 0) <= 3                       # dial on "any", or the outfit is still mostly covered: a voluptuous hourglass build, no breast / cleavage detail
     picked = lambda row, table: any(x in table for x in chosen(data, row))
     waist_t = ov["Waist"].get(waist) or (D.TONED_WAIST.get(waist) if toned and not picked("Waist", D.WAIST) else None) or D.WAIST[waist]
     hips_t = ov["Hips & butt"].get(hips) or (D.TONED_HIPS.get(hips) if toned and not picked("Hips & butt", D.HIPS) else None) or D.HIPS[hips]
